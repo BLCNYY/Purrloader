@@ -194,6 +194,9 @@ impl Environment {
         }
         let s = &o.subtitles;
         if s.enabled {
+            // Subtitles are extra: YouTube often rate-limits them (HTTP 429), and without --ignore-errors
+            // yt-dlp fails the whole download over it. Real download failures still exit non-zero.
+            a.push("--ignore-errors".into());
             a.push("--write-subs".into());
             flag(&mut a, s.include_auto_generated, "--write-auto-subs");
             pair(
