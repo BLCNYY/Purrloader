@@ -84,7 +84,8 @@ struct YtDlpCommandTests {
             $0.subtitles.enabled = true
             $0.subtitles.languages = "de"
         }
-        #expect(video.contains(sequence: ["--ignore-errors", "--write-subs", "--write-auto-subs", "--sub-langs", "de"]))
+        #expect(
+            video.contains(sequence: ["--ignore-errors", "--write-subs", "--write-auto-subs", "--sub-langs", "de"]))
         #expect(video.contains("--embed-subs"))
         let audio = arguments {
             $0.format.mode = .audio
